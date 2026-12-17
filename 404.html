@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>404 · Azra Görür</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.2 10.8L30 16l-10.8 3.2L16 30l-3.2-10.8L2 16l10.8-3.2z' fill='%23e7a9bf'/%3E%3C/svg%3E">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{min-height:100vh;display:grid;place-items:center;padding:16px;font-family:"Courier New",ui-monospace,monospace;color:#5c4650;background:radial-gradient(ellipse at 50% 40%,#fff,#fbf1f4 55%,#f6e3ea)}
+  main{text-align:center;max-width:460px}
+  pre{font:11px/1.05 ui-monospace,"Courier New",monospace;color:#e08fab;display:inline-block;text-align:left;white-space:pre}
+  .n{font:700 64px/1 Georgia,serif;color:#e7b6c6;letter-spacing:.08em;margin:.6rem 0 .2rem}
+  h1{font:italic 400 1.9rem/1.2 Georgia,serif;color:#5c4650;margin-bottom:.6rem}
+  p{font-size:.9rem;line-height:1.6;margin-bottom:1.4rem}
+  a{display:inline-block;text-decoration:none;color:#fff;background:linear-gradient(#eab0c4,#d48ea7);padding:.6rem 1.3rem;border-radius:99px;box-shadow:0 8px 18px #c9849c55;font-size:.9rem}
+  a:hover{transform:translateY(-2px)}
+</style>
+</head>
+<body>
+<main>
+  <pre id="s"></pre>
+  <div class="n">404</div>
+  <h1 id="h">oops, this page wandered off</h1>
+  <p id="p">The sparkle you were following led nowhere. Let's take you back to the portfolio.</p>
+  <a id="a" href="./">back to the portfolio ✦</a>
+</main>
+<script>
+(function(){
+  var T={en:["oops, this page wandered off","The sparkle you were following led nowhere. Let's take you back to the portfolio.","back to the portfolio ✦"],
+         tr:["eyvah, bu sayfa kaybolmuş","Takip ettiğin ışıltı bir yere çıkmadı. Seni portfolyoya geri götürelim.","portfolyoya dön ✦"],
+         de:["hoppla, diese Seite ist verschwunden","Der Glitzer, dem du gefolgt bist, führt nirgendwohin. Zurück zum Portfolio.","zurück zum Portfolio ✦"]};
+  var l="en";try{l=localStorage.getItem("lang")||(navigator.language||"en").slice(0,2)}catch(e){}
+  var t=T[l]||T.en;document.documentElement.lang=T[l]?l:"en";
+  document.getElementById("h").textContent=t[0];document.getElementById("p").textContent=t[1];document.getElementById("a").textContent=t[2];
+  var el=document.getElementById("s"),ph=0;
+  function star(n,ph){var k=.78+.22*Math.sin(ph),N=n*k,CH=" .·:+*#",o=[];for(var r=-n;r<=n;r++){var s="";for(var c=-2*n;c<=2*n;c++){if(!r&&!c){s+="✦";continue}var a=Math.sqrt(Math.abs(c/2)/N)+Math.sqrt(Math.abs(r)/N);s+=a<1?CH[Math.min(6,1+((1-a)*9)|0)]:" "}o.push(s.replace(/\s+$/,""))}return o.join("\n")}
+  el.textContent=star(7,0);setInterval(function(){ph+=.35;el.textContent=star(7,ph)},140);
+})();
+</script>
+<!-- visitor counter (GoatCounter): only counts on the live site; change "azragorur" if you pick another code -->
+<script data-goatcounter="https://azragorur.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
